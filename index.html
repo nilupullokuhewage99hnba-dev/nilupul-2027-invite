@@ -16,13 +16,17 @@
 
   <style>
     :root {
-      --bg-deep: #040d09;
-      --card-glass: rgba(7, 21, 15, 0.8);
-      --gold: #d4af37;
-      --gold-bright: #f7e39c;
-      --gold-line: rgba(212, 175, 55, 0.36);
-      --text-main: #f5f4ee;
-      --text-soft: #c7d6cd;
+      --navy-deep: #030b1c;
+      --navy-mid: #081e46;
+      --sky-light: #24a8e0;
+      --sky-glow: #7dd8ff;
+      --hnb-yellow: #ffb703;
+      --hnb-gold: #ffd147;
+      --card-glass: rgba(6, 20, 48, 0.8);
+      --border-soft: rgba(125, 216, 255, 0.28);
+      --border-gold: rgba(255, 183, 3, 0.42);
+      --text-main: #f4f8ff;
+      --text-soft: #bfd4ee;
     }
 
     * {
@@ -35,13 +39,13 @@
     html, body {
       width: 100%;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #123526 0%, #071710 55%, var(--bg-deep) 100%);
+      background: radial-gradient(circle at 55% 14%, #0f3c7a 0%, #071b3d 52%, var(--navy-deep) 100%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', 'Noto Serif Sinhala', sans-serif;
       overflow-x: hidden;
     }
 
-    /* ================= ANIMATED MISTY FOREST LAYER ================= */
+    /* ================= ANIMATED MISTY FOREST LAYER (HNB PALETTE) ================= */
     .forest-stage {
       position: fixed;
       inset: 0;
@@ -54,22 +58,22 @@
       position: absolute;
       inset: -20%;
       background:
-        conic-gradient(from 165deg at 55% -5%,
+        conic-gradient(from 160deg at 62% -4%,
           transparent 0deg,
-          rgba(247, 227, 156, 0.08) 10deg,
-          transparent 22deg,
-          rgba(180, 235, 205, 0.06) 34deg,
-          transparent 48deg,
-          rgba(247, 227, 156, 0.07) 60deg,
-          transparent 75deg);
-      filter: blur(14px);
-      transform-origin: 55% 0%;
+          rgba(255, 195, 40, 0.11) 12deg,
+          transparent 24deg,
+          rgba(125, 216, 255, 0.1) 36deg,
+          transparent 50deg,
+          rgba(255, 183, 3, 0.09) 64deg,
+          transparent 80deg);
+      filter: blur(15px);
+      transform-origin: 62% 0%;
       animation: beamSway 18s ease-in-out infinite alternate;
     }
 
     @keyframes beamSway {
-      0% { transform: rotate(-4deg) scale(1); opacity: 0.75; }
-      50% { transform: rotate(3deg) scale(1.05); opacity: 1; }
+      0% { transform: rotate(-4deg) scale(1); opacity: 0.78; }
+      50% { transform: rotate(3.5deg) scale(1.05); opacity: 1; }
       100% { transform: rotate(-2deg) scale(1.02); opacity: 0.85; }
     }
 
@@ -114,21 +118,21 @@
     .mist-1 {
       bottom: 14%;
       height: 130px;
-      background: radial-gradient(ellipse at center, rgba(215, 238, 225, 0.22) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(145, 215, 250, 0.2) 0%, transparent 70%);
       animation: driftLeft 24s linear infinite alternate;
     }
 
     .mist-2 {
       bottom: 4%;
       height: 150px;
-      background: radial-gradient(ellipse at center, rgba(185, 224, 203, 0.28) 0%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(110, 192, 238, 0.24) 0%, transparent 72%);
       animation: driftRight 19s linear infinite alternate;
     }
 
     .mist-3 {
       top: 18%;
       height: 120px;
-      background: radial-gradient(ellipse at center, rgba(247, 227, 156, 0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 196, 54, 0.1) 0%, transparent 70%);
       animation: driftLeft 32s ease-in-out infinite alternate;
     }
 
@@ -149,9 +153,9 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(4, 13, 9, 0.62) 0%,
-        rgba(4, 13, 9, 0.22) 45%,
-        rgba(4, 13, 9, 0.88) 100%
+        rgba(3, 11, 28, 0.58) 0%,
+        rgba(4, 15, 36, 0.22) 45%,
+        rgba(3, 10, 24, 0.88) 100%
       );
     }
 
@@ -172,8 +176,8 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(7, 22, 15, 0.52) 0%, rgba(3, 9, 6, 0.9) 100%);
-      backdrop-filter: blur(3px);
+      background: radial-gradient(circle at center, rgba(8, 28, 66, 0.56) 0%, rgba(3, 9, 22, 0.92) 100%);
+      backdrop-filter: blur(4px);
       transition: opacity 1.1s ease, visibility 1.1s ease, transform 1.1s ease;
     }
 
@@ -189,9 +193,9 @@
       width: 100%;
       padding: 36px 24px;
       border-radius: 26px;
-      background: rgba(6, 19, 13, 0.8);
-      border: 1px solid var(--gold-line);
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8);
+      background: rgba(6, 20, 48, 0.82);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(12px);
     }
 
@@ -200,7 +204,7 @@
       font-style: italic;
       font-size: 1.25rem;
       letter-spacing: 1.4px;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
       margin-bottom: 6px;
     }
 
@@ -224,7 +228,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.15rem;
-      color: var(--gold-bright);
+      color: var(--sky-glow);
       margin-top: 6px;
     }
 
@@ -235,21 +239,21 @@
       gap: 10px;
       padding: 15px 30px;
       border-radius: 50px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, rgba(247, 227, 156, 0.28), rgba(212, 175, 55, 0.14));
-      color: var(--gold-bright);
+      border: 1px solid var(--hnb-yellow);
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.3), rgba(36, 168, 224, 0.16));
+      color: var(--hnb-gold);
       font-family: 'Cinzel', serif;
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 2px;
       cursor: pointer;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 0 28px rgba(255, 183, 3, 0.28);
       animation: pulseGold 2.5s infinite;
     }
 
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.25); }
-      50% { box-shadow: 0 0 38px rgba(247, 227, 156, 0.58); }
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 183, 3, 0.24); }
+      50% { box-shadow: 0 0 38px rgba(255, 209, 71, 0.56); }
     }
 
     /* ================= TOP CONTROLS ================= */
@@ -271,9 +275,9 @@
 
     .pill-btn {
       pointer-events: auto;
-      background: rgba(7, 20, 14, 0.85);
-      border: 1px solid var(--gold-line);
-      color: var(--gold-bright);
+      background: rgba(6, 20, 48, 0.86);
+      border: 1px solid var(--border-soft);
+      color: var(--sky-glow);
       padding: 7px 12px;
       border-radius: 30px;
       font-size: 0.74rem;
@@ -308,7 +312,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.15rem;
-      color: var(--gold-bright);
+      color: var(--sky-glow);
       margin-bottom: 4px;
     }
 
@@ -325,19 +329,19 @@
       display: block;
       font-family: 'Cinzel', serif;
       font-size: 1.12rem;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
       letter-spacing: 2px;
       margin-top: 4px;
     }
 
     .glass-card {
       background: var(--card-glass);
-      border: 1px solid var(--gold-line);
+      border: 1px solid var(--border-soft);
       border-radius: 22px;
       padding: 22px 18px;
       margin-bottom: 18px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.68);
       text-align: center;
     }
 
@@ -346,9 +350,9 @@
       height: 124px;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(135deg, #fff2bf, var(--gold), #7d5b12);
+      background: linear-gradient(135deg, var(--sky-glow), var(--hnb-yellow), var(--navy-mid));
       margin: 0 auto 14px;
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 30px rgba(36, 168, 224, 0.32);
     }
 
     .avatar-box {
@@ -356,14 +360,14 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #091c14;
+      background: #071b3d;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cinzel', serif;
       font-size: 2.2rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
     }
 
     .avatar-box img {
@@ -377,7 +381,7 @@
       font-size: 0.7rem;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--sky-glow);
       margin-bottom: 4px;
       font-weight: 600;
     }
@@ -387,7 +391,7 @@
       font-size: 1.48rem;
       font-weight: 800;
       letter-spacing: 1.1px;
-      background: linear-gradient(135deg, #ffffff, var(--gold-bright), var(--gold));
+      background: linear-gradient(135deg, #ffffff, var(--sky-glow), var(--hnb-gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 6px;
@@ -400,21 +404,41 @@
       margin-bottom: 10px;
     }
 
+    .company-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--sky-glow);
+      background: rgba(36, 168, 224, 0.14);
+      border: 1px solid rgba(125, 216, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .company-pill strong {
+      color: var(--hnb-gold);
+    }
+
     .signature-badge {
       display: inline-block;
       font-family: 'Noto Serif Sinhala', serif;
       font-size: 0.86rem;
       font-weight: 700;
-      color: #06120c;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #041026;
+      background: linear-gradient(135deg, var(--hnb-gold), var(--hnb-yellow));
       padding: 6px 16px;
       border-radius: 30px;
       margin-bottom: 14px;
     }
 
     .trust-box {
-      background: rgba(15, 42, 30, 0.72);
-      border: 1px solid rgba(247, 227, 156, 0.28);
+      background: rgba(12, 39, 86, 0.68);
+      border: 1px solid rgba(125, 216, 255, 0.28);
       border-radius: 14px;
       padding: 13px 14px;
       text-align: left;
@@ -425,13 +449,13 @@
       font-family: 'Noto Serif Sinhala', serif;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--sky-glow);
       margin-bottom: 4px;
     }
 
     .offer-box {
-      background: rgba(247, 227, 156, 0.09);
-      border-left: 3px solid var(--gold-bright);
+      background: rgba(255, 183, 3, 0.1);
+      border-left: 3px solid var(--hnb-yellow);
       border-radius: 12px;
       padding: 12px 14px;
       text-align: left;
@@ -442,7 +466,7 @@
       font-family: 'Noto Serif Sinhala', serif;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
       margin-bottom: 4px;
     }
 
@@ -453,8 +477,8 @@
     }
 
     .event-panel {
-      background: rgba(4, 12, 8, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(4, 13, 31, 0.8);
+      border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 15px 12px;
     }
@@ -463,7 +487,7 @@
       font-family: 'Cinzel', serif;
       font-size: 0.74rem;
       letter-spacing: 2px;
-      color: var(--gold);
+      color: var(--sky-glow);
       text-transform: uppercase;
       margin-bottom: 6px;
     }
@@ -472,7 +496,7 @@
       font-family: 'Cinzel', serif;
       font-size: 1.12rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
       margin-bottom: 3px;
     }
 
@@ -490,8 +514,8 @@
     }
 
     .cd-cell {
-      background: rgba(18, 48, 35, 0.82);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(13, 44, 96, 0.82);
+      border: 1px solid rgba(125, 216, 255, 0.3);
       border-radius: 12px;
       padding: 9px 4px;
     }
@@ -500,7 +524,7 @@
       font-family: 'Cinzel', serif;
       font-size: 1.3rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--hnb-gold);
       display: block;
     }
 
@@ -517,7 +541,7 @@
       font-family: 'Cinzel', serif;
       font-size: 0.78rem;
       letter-spacing: 2px;
-      color: var(--gold);
+      color: var(--sky-glow);
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -530,8 +554,8 @@
       padding: 14px;
       margin-bottom: 14px;
       border-radius: 16px;
-      border: 1px solid rgba(247, 227, 156, 0.55);
-      background: linear-gradient(135deg, rgba(247, 227, 156, 0.2), rgba(16, 46, 33, 0.92));
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.22), rgba(14, 48, 105, 0.92));
       color: var(--text-main);
       text-decoration: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -545,16 +569,16 @@
       padding: 13px 14px;
       margin-bottom: 10px;
       border-radius: 16px;
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      background: linear-gradient(135deg, rgba(18, 48, 35, 0.9), rgba(7, 20, 14, 0.96));
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, rgba(12, 41, 90, 0.9), rgba(5, 17, 40, 0.96));
       color: var(--text-main);
       text-decoration: none;
     }
 
     .wa-emoji { font-size: 1.42rem; }
-    .wa-main { font-size: 0.9rem; font-weight: 600; color: var(--gold-bright); display: block; }
+    .wa-main { font-size: 0.9rem; font-weight: 600; color: var(--hnb-gold); display: block; }
     .wa-sub { font-size: 0.75rem; color: var(--text-soft); display: block; }
-    .wa-arr { margin-left: auto; color: var(--gold); }
+    .wa-arr { margin-left: auto; color: var(--sky-glow); }
 
     .btn-pair {
       display: grid;
@@ -566,17 +590,17 @@
     .mini-btn {
       padding: 12px 10px;
       border-radius: 14px;
-      border: 1px solid var(--gold-line);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-bright);
+      border: 1px solid var(--border-soft);
+      background: rgba(36, 168, 224, 0.14);
+      color: var(--sky-glow);
       font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .mini-btn.gold-fill {
-      background: linear-gradient(135deg, #f7e39c, #d4af37);
-      color: #06120c;
+      background: linear-gradient(135deg, var(--hnb-gold), var(--hnb-yellow));
+      color: #041026;
       border: none;
       font-weight: 700;
     }
@@ -589,20 +613,20 @@
       margin-top: 20px;
     }
 
-    .foot-note strong { color: var(--gold-bright); }
+    .foot-note strong { color: var(--hnb-gold); }
   </style>
 </head>
 <body>
 
-  <!-- ================= PURE GRAPHIC ANIMATED MISTY FOREST ================= -->
+  <!-- ================= ANIMATED MISTY FOREST (HNB NAVY, SKY & GOLDEN MIST) ================= -->
   <div class="forest-stage" id="forestStage">
     <div class="sunbeams"></div>
 
     <svg class="forest-layer layer-back" viewBox="0 0 1440 500" preserveAspectRatio="none">
       <defs>
         <linearGradient id="backForestGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#133828" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#06140e" stop-opacity="0.98" />
+          <stop offset="0%" stop-color="#13458a" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#05132e" stop-opacity="0.98" />
         </linearGradient>
       </defs>
       <path fill="url(#backForestGrad)" d="M0,260 L80,190 L140,245 L210,130 L285,235 L360,155 L435,250 L520,115 L600,235 L685,160 L770,255 L860,120 L950,240 L1035,145 L1125,248 L1215,125 L1305,235 L1385,165 L1440,210 L1440,500 L0,500 Z" />
@@ -614,8 +638,8 @@
     <svg class="forest-layer layer-front" viewBox="0 0 1440 420" preserveAspectRatio="none">
       <defs>
         <linearGradient id="frontForestGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#092117" stop-opacity="0.92" />
-          <stop offset="100%" stop-color="#030c08" stop-opacity="1" />
+          <stop offset="0%" stop-color="#082452" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#020917" stop-opacity="1" />
         </linearGradient>
       </defs>
       <path fill="url(#frontForestGrad)" d="M0,210 L65,95 L130,220 L195,65 L265,205 L340,85 L415,215 L495,55 L575,200 L660,90 L745,218 L835,60 L925,205 L1015,80 L1105,215 L1195,50 L1285,200 L1375,95 L1440,165 L1440,420 L0,420 Z" />
@@ -657,7 +681,7 @@
       <div class="surprise-kicker">Shared With Trusted Friends &amp; Family</div>
       <h2 class="surprise-title" id="mainBannerTitle">
         2027 දී අදම පටන් ගනිමු!
-        <span>START YOUR 2027 JOURNEY</span>
+        <span>NEW HEIGHTS • STRONGER WINGS</span>
       </h2>
     </div>
 
@@ -671,6 +695,7 @@
 
       <div class="brand-label" id="brandRoleLabel">Personal Advisory &amp; Trusted New Beginning</div>
       <h3 class="brand-name">NILUPUL LOKUHEWAGE</h3>
+      <div class="company-pill">HNB <strong>life</strong> • DENIYAYA BRANCH</div>
       <p class="brand-titles">
         Senior Field Executive | Senior Life Planner | Financial Advisor<br/>
         <strong>HNB Life – Deniyaya Branch</strong>
@@ -767,7 +792,7 @@
       si: {
         toggle: "EN",
         unlock: "✨ OPEN PERSONAL INVITE",
-        banner: '2027 දී අදම පටන් ගනිමු!<span>START YOUR 2027 JOURNEY</span>',
+        banner: '2027 දී අදම පටන් ගනිමු!<span>NEW HEIGHTS • STRONGER WINGS</span>',
         role: "Personal Advisory & Trusted New Beginning",
         trustH: "🤝 ඔබ මට පෞද්ගලිකව ඉතාම වටින, විශ්වාසවන්ත කෙනෙක්",
         trustN: "මෙම ඇරයුම මා සැමටම යවන එකක් නොවේ. මට පෞද්ගලිකව වටින, මා විශ්වාස කරන සහ මා සමඟ විශ්වාසයෙන් ගනුදෙනුවක් ගොඩනඟා ගත හැකි අය වෙනුවෙන්මයි. ඔබේ විශ්වාසයට මම සැමදා ගරු කරමි.",
@@ -785,7 +810,7 @@
       en: {
         toggle: "සිංහල",
         unlock: "✨ OPEN PERSONAL INVITE",
-        banner: 'Start Now for 2027!<span>START YOUR 2027 JOURNEY</span>',
+        banner: 'Start Now for 2027!<span>NEW HEIGHTS • STRONGER WINGS</span>',
         role: "Personal Advisory & Trusted New Beginning",
         trustH: "🤝 You Are Someone I Personally Value & Trust",
         trustN: "This invitation isn’t sent out at random—it’s meant for people I personally value, trust, and want to build a genuine, long-term relationship with in 2027.",
@@ -847,7 +872,7 @@
       document.getElementById("myInitials").style.display = "block";
     }
 
-    /* ================= ANIMATED FOREST FIREFLIES & MIST SPECKS ================= */
+    /* ================= ANIMATED FOREST FIREFLIES (HNB GOLD & SKY GLOW) ================= */
     const canvas = document.getElementById("forestCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -907,8 +932,8 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * (0.8 + glow * 0.4), 0, Math.PI * 2);
         ctx.fillStyle = p.gold
-          ? `rgba(247, 227, 156, ${Math.min(0.95, alpha)})`
-          : `rgba(198, 238, 214, ${Math.min(0.8, alpha * 0.7)})`;
+          ? `rgba(255, 209, 71, ${Math.min(0.95, alpha)})`
+          : `rgba(125, 216, 255, ${Math.min(0.85, alpha * 0.75)})`;
         ctx.fill();
 
         p.x += p.vx * mult + Math.sin(p.phase * 0.6) * 0.22;
